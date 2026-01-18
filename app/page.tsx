@@ -6,7 +6,6 @@ import { DailyEntry, DashboardMetrics } from '@/lib/types';
 import { getDailyEntries, getDailyEntry, upsertDailyEntry } from '@/lib/supabase';
 import { calculateMetrics, formatCurrency, formatDate } from '@/lib/utils';
 import { format, subDays, parseISO } from 'date-fns';
-import { formatDate } from '@/lib/utils';
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { ArrowUpRight, ArrowDownRight, Wallet } from 'lucide-react';
 
