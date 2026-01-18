@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-neutral-50 text-neutral-900;
+  }
+}
+
+@layer components {
+  .transition-smooth {
+    @apply transition-all duration-200 ease-in-out;
+  }
+  
+  .input-base {
+    @apply w-full px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-smooth;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-smooth disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-2 bg-neutral-200 text-neutral-900 rounded-lg hover:bg-neutral-300 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 transition-smooth;
+  }
+  
+  .metric-card {
+    @apply bg-white rounded-xl p-6 shadow-sm border border-neutral-200;
+  }
+  
+  .nav-link {
+    @apply px-4 py-2 rounded-lg text-neutral-700 hover:bg-neutral-100 transition-smooth;
+  }
+  
+  .nav-link-active {
+    @apply px-4 py-2 rounded-lg bg-primary-50 text-primary-700 font-medium;
+  }
+}
+
