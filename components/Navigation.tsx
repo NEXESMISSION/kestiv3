@@ -16,8 +16,8 @@ export default function Navigation() {
   const pathname = usePathname();
 
   return (
-    <nav className="w-64 bg-white border-r border-neutral-200 p-6 flex flex-col">
-      <h1 className="text-2xl font-bold text-neutral-900 mb-8">Daily Tracker</h1>
+    <nav className="hidden md:flex w-64 bg-white border-r border-neutral-200 p-6 flex-col">
+      <h1 className="text-xl md:text-2xl font-bold text-neutral-900 mb-8">Daily Tracker</h1>
       <ul className="space-y-2">
         {navItems.map((item) => {
           const Icon = item.icon;

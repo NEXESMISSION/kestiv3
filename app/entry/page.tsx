@@ -163,13 +163,13 @@ export default function EntryPage() {
 
   return (
     <MainLayout>
-      <div className="max-w-2xl">
-        <div className="mb-10">
-          <h1 className="text-4xl font-light text-neutral-900 mb-2">Daily Entry</h1>
-          <p className="text-neutral-500">Record your income, expenses, and notes for {formatDisplayDate(date)}</p>
+      <div className="max-w-2xl w-full">
+        <div className="mb-6 md:mb-10">
+          <h1 className="text-2xl md:text-4xl font-light text-neutral-900 mb-1 md:mb-2">Daily Entry</h1>
+          <p className="text-xs md:text-base text-neutral-500">Record your income, expenses, and notes for {formatDisplayDate(date)}</p>
         </div>
 
-        <div className="space-y-8">
+        <div className="space-y-6 md:space-y-8">
           {/* Date Selector */}
           <div>
             <label htmlFor="date" className="block text-xs font-medium text-neutral-500 mb-2 uppercase tracking-wide">
@@ -192,8 +192,8 @@ export default function EntryPage() {
                    <TrendingUp className="text-green-600" size={20} />
                  </div>
                  <div>
-                   <label className="block text-sm text-neutral-600">Income</label>
-                   <p className="text-2xl font-light text-neutral-900 mt-1">{formatCurrency(totalIncome)}</p>
+                   <label className="block text-xs md:text-sm text-neutral-600">Income</label>
+                   <p className="text-lg md:text-2xl font-light text-neutral-900 mt-1">{formatCurrency(totalIncome)}</p>
                  </div>
                </div>
               <button
@@ -249,8 +249,8 @@ export default function EntryPage() {
                   <Minus className="text-red-600" size={20} />
                 </div>
                  <div>
-                   <label className="block text-sm text-neutral-600">Total Expenses</label>
-                   <p className="text-2xl font-light text-neutral-900 mt-1">{formatCurrency(totalExpenses)}</p>
+                   <label className="block text-xs md:text-sm text-neutral-600">Total Expenses</label>
+                   <p className="text-lg md:text-2xl font-light text-neutral-900 mt-1">{formatCurrency(totalExpenses)}</p>
                  </div>
               </div>
             </div>
@@ -352,7 +352,7 @@ export default function EntryPage() {
           <div className="pt-4 pb-6 border-b border-neutral-200">
             <div className="flex items-center justify-between">
               <span className="text-sm text-neutral-500">Net Result</span>
-              <span className={`text-3xl font-light ${netResult >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+              <span className={`text-xl md:text-3xl font-light ${netResult >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                 {formatCurrency(netResult)}
               </span>
             </div>

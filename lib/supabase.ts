@@ -16,8 +16,8 @@ const STORAGE_KEY_PREFIX = 'daily_tracker_';
 const getStorageKey = (key: string, userId: string) => 
   `${STORAGE_KEY_PREFIX}${userId}_${key}`;
 
-// Helper to use localStorage for MVP when Supabase is not available
-const useLocalStorage = () => !supabase;
+// Helper to check if we should use localStorage for MVP when Supabase is not available
+const shouldUseLocalStorage = () => !supabase;
 
 // LocalStorage helpers (defined before use)
 const getDailyEntriesFromStorage = (userId: string): DailyEntry[] => {
@@ -67,7 +67,7 @@ const savePartnerToStorage = (partner: Partner): Partner => {
 
 // Daily Entries
 export const getDailyEntry = async (userId: string, date: string) => {
-  if (useLocalStorage()) {
+  if (shouldUseLocalStorage()) {
     const entries = getDailyEntriesFromStorage(userId);
     return entries.find(e => e.date === date) || null;
   }
@@ -92,7 +92,7 @@ export const upsertDailyEntry = async (entry: DailyEntry) => {
     updated_at: new Date().toISOString(),
   };
 
-  if (useLocalStorage()) {
+  if (shouldUseLocalStorage()) {
     return saveDailyEntryToStorage(entryWithNet);
   }
 
@@ -111,7 +111,7 @@ export const upsertDailyEntry = async (entry: DailyEntry) => {
 };
 
 export const getDailyEntries = async (userId: string, startDate?: string, endDate?: string) => {
-  if (useLocalStorage()) {
+  if (shouldUseLocalStorage()) {
     let entries = getDailyEntriesFromStorage(userId);
     
     if (startDate) {
@@ -143,7 +143,7 @@ export const getDailyEntries = async (userId: string, startDate?: string, endDat
 
 // Partners
 export const getPartners = async (userId: string) => {
-  if (useLocalStorage()) {
+  if (shouldUseLocalStorage()) {
     return getPartnersFromStorage(userId);
   }
 
@@ -160,7 +160,7 @@ export const getPartners = async (userId: string) => {
 };
 
 export const createPartner = async (partner: Partner) => {
-  if (useLocalStorage()) {
+  if (shouldUseLocalStorage()) {
     return savePartnerToStorage(partner);
   }
 
@@ -180,7 +180,7 @@ export const createPartner = async (partner: Partner) => {
 export const getPartnerNotes = async (dailyEntryId: string) => {
   // For MVP, partner notes are stored within the entry structure in localStorage
   // This is a simplified version - full implementation would need separate storage
-  if (useLocalStorage()) {
+  if (shouldUseLocalStorage()) {
     return [];
   }
 
@@ -198,7 +198,7 @@ export const getPartnerNotes = async (dailyEntryId: string) => {
 export const createPartnerNote = async (note: PartnerNote) => {
   // For MVP with localStorage, partner notes are handled differently
   // This would need to be implemented if using localStorage
-  if (useLocalStorage()) {
+  if (shouldUseLocalStorage()) {
     // Return a mock note - in a full implementation, we'd store this separately
     return { ...note, id: `note_${Date.now()}`, created_at: new Date().toISOString() };
   }

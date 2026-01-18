@@ -86,10 +86,10 @@ export default function ProjectionsPage() {
 
   return (
     <MainLayout>
-      <div className="max-w-7xl">
-        <div className="mb-10">
-          <h1 className="text-4xl font-light text-neutral-900 mb-2">Projections</h1>
-          <p className="text-neutral-500">Forecast future cash flow based on your recent performance</p>
+      <div className="max-w-7xl w-full">
+        <div className="mb-6 md:mb-10">
+          <h1 className="text-2xl md:text-4xl font-light text-neutral-900 mb-1 md:mb-2">Projections</h1>
+          <p className="text-xs md:text-base text-neutral-500">Forecast future cash flow based on your recent performance</p>
         </div>
 
         {entries.length === 0 ? (
@@ -120,26 +120,26 @@ export default function ProjectionsPage() {
             </div>
 
             {/* Projection Summary */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 mb-8 md:mb-12">
               <div>
-                <p className="text-sm text-neutral-500 mb-2">Average Daily Net</p>
-                <p className={`text-3xl font-light ${monthlyAverage >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                <p className="text-xs md:text-sm text-neutral-500 mb-2">Average Daily Net</p>
+                <p className={`text-xl md:text-3xl font-light ${monthlyAverage >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                   {formatCurrency(monthlyAverage)}
                 </p>
                 <p className="text-xs text-neutral-400 mt-1">Based on last 30 days</p>
               </div>
               
               <div>
-                <p className="text-sm text-neutral-500 mb-2">Projected Total</p>
-                <p className={`text-3xl font-light ${projectedTotal >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                <p className="text-xs md:text-sm text-neutral-500 mb-2">Projected Total</p>
+                <p className={`text-xl md:text-3xl font-light ${projectedTotal >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                   {formatCurrency(projectedTotal)}
                 </p>
                 <p className="text-xs text-neutral-400 mt-1">For next {projectedDays} days</p>
               </div>
 
               <div>
-                <p className="text-sm text-neutral-500 mb-2">Monthly Projection</p>
-                <p className={`text-3xl font-light ${(monthlyAverage * 30) >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                <p className="text-xs md:text-sm text-neutral-500 mb-2">Monthly Projection</p>
+                <p className={`text-xl md:text-3xl font-light ${(monthlyAverage * 30) >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                   {formatCurrency(monthlyAverage * 30)}
                 </p>
                 <p className="text-xs text-neutral-400 mt-1">30-day forecast</p>
@@ -148,10 +148,10 @@ export default function ProjectionsPage() {
 
             {/* Projection Chart */}
             <div>
-              <h3 className="text-sm font-medium text-neutral-500 mb-4 uppercase tracking-wide">
+              <h3 className="text-xs md:text-sm font-medium text-neutral-500 mb-3 md:mb-4 uppercase tracking-wide">
                 Cash Flow Projection
               </h3>
-              <div className="h-80">
+              <div className="h-64 md:h-80">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={projectionData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />

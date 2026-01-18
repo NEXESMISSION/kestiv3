@@ -90,13 +90,13 @@ export default function HistoryPage() {
 
   return (
     <MainLayout>
-      <div className="max-w-7xl">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-3xl font-bold text-neutral-900">History</h2>
+      <div className="max-w-7xl w-full">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 md:mb-8 gap-4">
+          <h2 className="text-2xl md:text-3xl font-bold text-neutral-900">History</h2>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setViewMode('list')}
-              className={`px-4 py-2 rounded-lg transition-smooth ${
+              className={`px-3 md:px-4 py-2 rounded-lg transition-smooth text-sm md:text-base ${
                 viewMode === 'list'
                   ? 'bg-primary-600 text-white'
                   : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
@@ -106,7 +106,7 @@ export default function HistoryPage() {
             </button>
             <button
               onClick={() => setViewMode('calendar')}
-              className={`px-4 py-2 rounded-lg transition-smooth ${
+              className={`px-3 md:px-4 py-2 rounded-lg transition-smooth text-sm md:text-base ${
                 viewMode === 'calendar'
                   ? 'bg-primary-600 text-white'
                   : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'

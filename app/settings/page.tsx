@@ -65,8 +65,8 @@ export default function SettingsPage() {
 
   return (
     <MainLayout>
-      <div className="max-w-3xl">
-        <h2 className="text-3xl font-bold text-neutral-900 mb-8">Settings</h2>
+      <div className="max-w-3xl w-full">
+        <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 mb-6 md:mb-8">Settings</h2>
 
         <div className="space-y-8">
           {/* Partners Section */}

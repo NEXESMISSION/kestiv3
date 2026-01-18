@@ -1,4 +1,5 @@
 import Navigation from './Navigation';
+import MobileNavigation from './MobileNavigation';
 
 export default function MainLayout({
   children,
@@ -8,7 +9,8 @@ export default function MainLayout({
   return (
     <div className="min-h-screen flex">
       <Navigation />
-      <main className="flex-1 p-8">
+      <MobileNavigation />
+      <main className="flex-1 p-4 md:p-8 pt-16 md:pt-8">
         {children}
       </main>
     </div>
